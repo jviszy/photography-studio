@@ -113,28 +113,41 @@ a{
 
 .hero{
   min-height:100vh;
-  background:url("https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?q=80&w=2070&auto=format&fit=crop") center/cover no-repeat;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   position:relative;
+  overflow:hidden;
+}
+
+/* The photo sits on its own layer so it always covers the hero. The old
+   zoom animated background-size from 100% to 112%, which overrode "cover":
+   on tall phone screens the photo only filled the width and left black bands
+   above and below it. Zooming with transform keeps the photo covering. */
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?q=80&w=2070&auto=format&fit=crop") center/cover no-repeat;
   animation:slowZoom 18s ease-in-out infinite alternate;
+  z-index:0;
 }
 
 @keyframes slowZoom{
   from{
-    background-size:100%;
+    transform:scale(1);
   }
 
   to{
-    background-size:112%;
+    transform:scale(1.12);
   }
 }
 
 .overlay{
   position:absolute;
   inset:0;
+  z-index:1;
   background:linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.85));
 }
 
